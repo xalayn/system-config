@@ -4,6 +4,13 @@ let
     mkdir -p $out/lib
     ln -s ${pkgs.glibc}/lib/libc.so.6 $out/lib/libc.so
   '';
+  # Debian/Ubuntu name Lua 5.3's library liblua5.3.so.0; nixpkgs names it
+  # liblua.so.5.3. Binaries built on Debian (e.g. Witches of Ravenbrook) ask
+  # for the Debian name.
+  lua53DebianLink = pkgs.runCommand "lua5.3-debian-link" { } ''
+    mkdir -p $out/lib
+    ln -s ${pkgs.lua5_3}/lib/liblua.so.5.3 $out/lib/liblua5.3.so.0
+  '';
 in
 {
   programs.nix-ld = {
@@ -66,6 +73,11 @@ in
       wayland
       alsa-lib
       harfbuzz
+      # Witches of Ravenbrook
+      lua53DebianLink
+      allegro5
+      libbass
+      libbass_fx
     ]
     ++ pkgs.steam-run.args.multiPkgs pkgs; #add all the libraries included in the steam fhs environment
   };

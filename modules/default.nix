@@ -28,4 +28,9 @@
   hyprland = import ./hyprland.nix;
   ananicy = import ./ananicy.nix;
   tailscale = import ./tailscale.nix;
+
+  # AI (local LLMs)
+  ollama = import ./ai/ollama.nix;
+  open-webui = import ./ai/open-webui.nix;
+  sillytavern = import ./ai/sillytavern.nix;
 }

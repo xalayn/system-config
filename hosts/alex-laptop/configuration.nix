@@ -35,6 +35,9 @@
     outputs.nixosModules.flatpak
     outputs.nixosModules.winboat
     outputs.nixosModules.tailscale
+    outputs.nixosModules.ollama
+    outputs.nixosModules.open-webui
+    outputs.nixosModules.sillytavern
     outputs.nixosModules.xfce
 
     # Or modules from other flakes (such as nixos-hardware):
